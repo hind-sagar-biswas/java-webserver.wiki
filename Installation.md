@@ -57,7 +57,7 @@ Add the Java WebServer dependency:
     <dependency>
         <groupId>com.github.hind-sagar-biswas</groupId>
         <artifactId>java-webserver</artifactId>
-        <version>1.2.0</version>
+        <version>2.1.0</version>
     </dependency>
 </dependencies>
 ```

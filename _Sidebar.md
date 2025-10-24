@@ -11,6 +11,9 @@
 - [Request Handling](Request-Handling)
 - [Response Building](Response-Building)
 - [Static Files](Static-Files)
+- [Sessions](Sessions)
+- [Cookies](Cookies)
+- [Logger](Logger)
 
 ## JHP Template Engine
 - [JHP Overview](JHP-Overview)

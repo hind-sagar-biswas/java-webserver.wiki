@@ -63,6 +63,7 @@ package com.example;
 
 import com.hindbiswas.server.core.WebServer;
 import com.hindbiswas.server.http.Response;
+import com.hindbiswas.server.logger.Logger;
 import com.hindbiswas.server.routing.HybridRouter;
 
 public class App {
@@ -92,8 +93,8 @@ public class App {
         );
         
         server.setRouter(router);
-        System.out.println("Server running on http://localhost:8080");
         server.start();
+        Logger.info("Server running on http://localhost:8080");
     }
 }
 ```
@@ -264,6 +265,7 @@ package com.example;
 import com.hindbiswas.server.core.WebServer;
 import com.hindbiswas.server.facade.Context;
 import com.hindbiswas.server.http.Response;
+import com.hindbiswas.server.logger.Logger;
 import com.hindbiswas.server.routing.HybridRouter;
 
 import java.io.File;
@@ -314,23 +316,22 @@ public class App {
         router.get("/error", req -> Response.error(404));
         
         server.setRouter(router);
-        
-        System.out.println("========================================");
-        System.out.println("Server started successfully!");
-        System.out.println("========================================");
-        System.out.println("URL: http://localhost:" + port);
-        System.out.println("Web Root: " + webRoot);
-        System.out.println();
-        System.out.println("Available endpoints:");
-        System.out.println("  GET  /                  - Home (redirects)");
-        System.out.println("  GET  /api/status        - Server status");
-        System.out.println("  GET  /api/greet?name=X  - Greeting API");
-        System.out.println("  POST /api/echo          - Echo API");
-        System.out.println("  GET  /dashboard         - JHP Dashboard");
-        System.out.println("  GET  /hello.jhp         - JHP Template");
-        System.out.println("========================================");
-        
         server.start();
+        
+        Logger.info("========================================");
+        Logger.success("Server started successfully!");
+        Logger.info("========================================");
+        Logger.info("URL: http://localhost:" + port);
+        Logger.info("Web Root: " + webRoot);
+        Logger.info("");
+        Logger.info("Available endpoints:");
+        Logger.info("  GET  /                  - Home (redirects)");
+        Logger.info("  GET  /api/status        - Server status");
+        Logger.info("  GET  /api/greet?name=X  - Greeting API");
+        Logger.info("  POST /api/echo          - Echo API");
+        Logger.info("  GET  /dashboard         - JHP Dashboard");
+        Logger.info("  GET  /hello.jhp         - JHP Template");
+        Logger.info("========================================");
     }
 }
 ```

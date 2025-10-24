@@ -8,6 +8,11 @@ Complete API reference for Java WebServer classes and methods.
 - [Response](#response)
 - [Context](#context)
 - [JhpEngine](#jhpengine)
+- [Cookie](#cookie)
+- [Session](#session)
+- [SessionManager](#sessionmanager)
+- [SessionConfig](#sessionconfig)
+- [Logger](#logger)
 
 ## WebServer
 
@@ -785,13 +790,288 @@ public class App {
             return "Hello, " + name + "!";
         });
         
-        System.out.println("Server running on http://localhost:8080");
+        Logger.info("Server running on http://localhost:8080");
     }
 }
 ```
 
+## Cookie
+
+HTTP cookie class for managing client-side data.
+
+### Package
+
+```java
+com.hindbiswas.server.http.Cookie
+```
+
+### Constructor
+
+```java
+public Cookie(String name, String value)
+```
+
+**Parameters:**
+- `name` - Cookie name
+- `value` - Cookie value
+
+### Methods
+
+#### setMaxAge()
+
+Set cookie lifetime in seconds.
+
+```java
+public Cookie setMaxAge(int seconds)
+```
+
+**Example:**
+```java
+cookie.setMaxAge(3600); // 1 hour
+```
+
+#### setPath()
+
+Set URL path scope.
+
+```java
+public Cookie setPath(String path)
+```
+
+#### setDomain()
+
+Set domain scope.
+
+```java
+public Cookie setDomain(String domain)
+```
+
+#### setSecure()
+
+Require HTTPS.
+
+```java
+public Cookie setSecure(boolean secure)
+```
+
+#### setHttpOnly()
+
+Prevent JavaScript access.
+
+```java
+public Cookie setHttpOnly(boolean httpOnly)
+```
+
+#### setSameSite()
+
+Set SameSite attribute.
+
+```java
+public Cookie setSameSite(String sameSite)
+```
+
+**Values:** `"Strict"`, `"Lax"`, `"None"`
+
+## Session
+
+Session object for storing user data.
+
+### Package
+
+```java
+com.hindbiswas.server.session.Session
+```
+
+### Methods
+
+#### setAttribute()
+
+Store attribute in session.
+
+```java
+public void setAttribute(String key, Object value)
+```
+
+**Example:**
+```java
+session.setAttribute("userId", 12345);
+session.setAttribute("username", "alice");
+```
+
+#### getAttribute()
+
+Retrieve attribute with default value.
+
+```java
+public <T> T getAttribute(String key, T defaultValue)
+```
+
+**Example:**
+```java
+String username = session.getAttribute("username", "Guest");
+int userId = session.getAttribute("userId", 0);
+```
+
+#### removeAttribute()
+
+Remove attribute from session.
+
+```java
+public void removeAttribute(String key)
+```
+
+#### isExpired()
+
+Check if session has expired.
+
+```java
+public boolean isExpired()
+```
+
+## SessionManager
+
+Manages session lifecycle and storage.
+
+### Package
+
+```java
+com.hindbiswas.server.session.SessionManager
+```
+
+### Constructor
+
+```java
+public SessionManager()
+public SessionManager(SessionConfig config)
+```
+
+### Methods
+
+#### getOrCreateSession()
+
+Get existing or create new session.
+
+```java
+public Session getOrCreateSession(Request request, Response response)
+```
+
+**Example:**
+```java
+Session session = sessionManager.getOrCreateSession(req, res);
+```
+
+#### getSession()
+
+Get existing session only.
+
+```java
+public Session getSession(Request request)
+```
+
+**Returns:** Session or null
+
+#### invalidateSession()
+
+Delete session.
+
+```java
+public void invalidateSession(Request request)
+public void invalidateSession(String sessionId)
+```
+
+## SessionConfig
+
+Configuration for session management.
+
+### Package
+
+```java
+com.hindbiswas.server.session.SessionConfig
+```
+
+### Methods
+
+```java
+public SessionConfig setStorageType(StorageType type)
+public SessionConfig setSessionTimeout(int seconds)
+public SessionConfig setCookieName(String name)
+public SessionConfig setCleanupInterval(int seconds)
+```
+
+**Example:**
+```java
+SessionConfig config = new SessionConfig()
+    .setStorageType(StorageType.SQLITE)
+    .setSessionTimeout(1800)
+    .setCookieName("JSESSIONID");
+```
+
+## Logger
+
+Thread-safe logging utility.
+
+### Package
+
+```java
+com.hindbiswas.server.logger.Logger
+```
+
+### Static Methods
+
+#### info()
+
+Log informational message (cyan).
+
+```java
+public static void info(String message)
+```
+
+#### success()
+
+Log success message (green).
+
+```java
+public static void success(String message)
+```
+
+#### warning()
+
+Log warning message (yellow).
+
+```java
+public static void warning(String message)
+```
+
+#### error()
+
+Log error message (red).
+
+```java
+public static void error(String message)
+```
+
+#### debug()
+
+Log debug message (magenta).
+
+```java
+public static void debug(String message)
+```
+
+**Example:**
+```java
+Logger.info("Server starting...");
+Logger.success("Server started on port 8080");
+Logger.warning("High memory usage");
+Logger.error("Database connection failed");
+Logger.debug("Request headers: " + headers);
+```
+
 ## Next Steps
 
+- **[Sessions](Sessions)** - Learn session management
+- **[Cookies](Cookies)** - Work with cookies
+- **[Logger](Logger)** - Use the logging system
 - **[Quick Start](Quick-Start)** - Get started quickly
 - **[Basic Examples](Basic-Examples)** - See practical examples
 - **[Best Practices](Best-Practices)** - Learn recommended patterns

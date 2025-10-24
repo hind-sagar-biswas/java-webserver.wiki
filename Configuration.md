@@ -8,6 +8,7 @@ Learn how to configure your Java WebServer instance for optimal performance and 
 - [Thread Pool Configuration](#thread-pool-configuration)
 - [JHP Engine Configuration](#jhp-engine-configuration)
 - [Environment-Based Configuration](#environment-based-configuration)
+- [Session Configuration](#session-configuration)
 
 ## WebServer Configuration
 
@@ -527,18 +528,135 @@ ServerConfig config = switch (env) {
 ### 4. Log Configuration on Startup
 
 ```java
-System.out.println("=== Server Configuration ===");
-System.out.println("Environment: " + env);
-System.out.println("Port: " + config.getPort());
-System.out.println("Web Root: " + config.getWebRoot());
-System.out.println("Max Threads: " + config.getMaxThreads());
-System.out.println("===========================");
+Logger.info("=== Server Configuration ===");
+Logger.info("Environment: " + env);
+Logger.info("Port: " + config.getPort());
+Logger.info("Web Root: " + config.getWebRoot());
+Logger.info("Max Threads: " + config.getMaxThreads());
+Logger.info("===========================");
+```
+
+## Session Configuration
+
+Configure session management for your application.
+
+### Basic Session Setup
+
+```java
+import com.hindbiswas.server.session.SessionManager;
+import com.hindbiswas.server.session.SessionConfig;
+import com.hindbiswas.server.session.StorageType;
+
+public class App {
+    public static void main(String[] args) {
+        // Configure sessions
+        SessionConfig sessionConfig = new SessionConfig()
+            .setStorageType(StorageType.SQLITE)
+            .setSessionTimeout(1800)        // 30 minutes
+            .setCookieName("JSESSIONID")
+            .setCleanupInterval(300);       // 5 minutes
+        
+        SessionManager sessionManager = new SessionManager(sessionConfig);
+        
+        // Configure server
+        WebServer server = new WebServer(8080, "www");
+        HybridRouter router = new HybridRouter();
+        
+        // Use sessions in routes
+        router.post("/login", req -> {
+            Session session = sessionManager.getOrCreateSession(req, null);
+            session.setAttribute("userId", "12345");
+            return Response.json("{\"success\": true}");
+        });
+        
+        server.setRouter(router);
+        server.start();
+    }
+}
+```
+
+### Session Storage Types
+
+#### In-Memory (Default)
+
+```java
+SessionConfig config = new SessionConfig()
+    .setStorageType(StorageType.IN_MEMORY);
+```
+
+**Use for:** Development, testing
+
+#### File-Based
+
+```java
+SessionConfig config = new SessionConfig()
+    .setStorageType(StorageType.FILE);
+```
+
+**Storage location:** `./sessions/` directory
+
+**Use for:** Small applications requiring persistence
+
+#### SQLite (Recommended for Production)
+
+```java
+SessionConfig config = new SessionConfig()
+    .setStorageType(StorageType.SQLITE);
+```
+
+**Storage location:** `./sessions.db` database
+
+**Use for:** Production applications
+
+### Session Timeout Configuration
+
+```java
+// Development - short timeout
+SessionConfig devConfig = new SessionConfig()
+    .setSessionTimeout(600);  // 10 minutes
+
+// Production - longer timeout
+SessionConfig prodConfig = new SessionConfig()
+    .setSessionTimeout(3600); // 1 hour
+```
+
+### Environment-Based Session Config
+
+```java
+public class SessionConfigFactory {
+    public static SessionConfig create() {
+        String env = System.getenv().getOrDefault("ENV", "development");
+        
+        return switch (env) {
+            case "production" -> new SessionConfig()
+                .setStorageType(StorageType.SQLITE)
+                .setSessionTimeout(3600)
+                .setCleanupInterval(600);
+            
+            case "staging" -> new SessionConfig()
+                .setStorageType(StorageType.FILE)
+                .setSessionTimeout(1800)
+                .setCleanupInterval(300);
+            
+            default -> new SessionConfig()
+                .setStorageType(StorageType.IN_MEMORY)
+                .setSessionTimeout(600)
+                .setCleanupInterval(120);
+        };
+    }
+}
+
+// Usage
+SessionManager sessionManager = new SessionManager(
+    SessionConfigFactory.create()
+);
 ```
 
 ## Next Steps
 
+- **[Sessions](Sessions)** - Learn session management in detail
+- **[Cookies](Cookies)** - Work with HTTP cookies
 - **[Routing](Routing)** - Learn about routing configuration
-- **[Performance Tuning](Performance-Tuning)** - Optimize your server
 - **[Security](Security)** - Secure your configuration
 
 ---

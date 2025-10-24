@@ -14,6 +14,9 @@ Welcome to the comprehensive documentation for **Java WebServer** - a minimal ye
 - **[Request Handling](Request-Handling)** - Working with HTTP requests
 - **[Response Building](Response-Building)** - Creating HTTP responses
 - **[Static Files](Static-Files)** - Serving static content
+- **[Sessions](Sessions)** - Session management and storage
+- **[Cookies](Cookies)** - HTTP cookie handling
+- **[Logger](Logger)** - Thread-safe logging system
 
 ### Template Engine
 - **[JHP Overview](JHP-Overview)** - Introduction to JHP template engine
@@ -54,6 +57,9 @@ Java WebServer is a lightweight, educational HTTP server implementation that dem
 | Feature | Description |
 |---------|-------------|
 | **Multiple Router Types** | `HybridRouter`, `ApiRouter`, `StaticRouter` for different needs |
+| **Session Management** | Complete session system with In-Memory, File, and SQLite storage |
+| **Cookie Support** | Full HTTP cookie implementation with security attributes |
+| **Logger System** | Thread-safe, color-coded logging with multiple levels |
 | **JHP Templates** | Server-side rendering with automatic `.jhp` file detection |
 | **Static File Serving** | Automatic MIME type detection and directory indexing |
 | **Request Parsing** | Full support for headers, query params, and body parsing |
